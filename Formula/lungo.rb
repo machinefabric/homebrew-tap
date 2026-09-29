@@ -25,8 +25,10 @@ class Lungo < Formula
   end
 
   def install
-    # The archive extracts to lungo/{lungo,LICENSE,README.md}.
-    libexec.install Dir["lungo/*"]
+    # The archive extracts to lungo/{lungo,LICENSE,README.md}, and Homebrew runs
+    # this from inside that single top-level directory: what is here is its contents.
+    # `Dir["lungo/*"]` matched nothing, and the install left no command behind.
+    libexec.install Dir["*"]
     bin.install_symlink libexec/"lungo"
   end
 
