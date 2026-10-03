@@ -2,25 +2,25 @@
 class Lungo < Formula
   desc "Generate Rust, C, Go, Python, Swift and TypeScript from proved Lean programs"
   homepage "https://machinefabric.com/lungo"
-  version "1.78.3254"
+  version "1.82.64"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/lungo-cli/release/1.78.3254/lungo-1.78.3254-darwin-arm64.tar.gz"
-      sha256 "65b367e0486f7b659bfb4dcb0d5bc268b854964621b4e1072e4ba5692fcd332e"
+      url "https://release-staging.machinefabric.com/lungo-cli/release/1.82.64/lungo-1.82.64-darwin-arm64.tar.gz"
+      sha256 "29c3110a9be5acc146539594f53806d850a6b0a0ea70adb54a9c45a5fe39c73e"
     else
-      url "https://release.machinefabric.com/lungo-cli/release/1.78.3254/lungo-1.78.3254-darwin-x86_64.tar.gz"
-      sha256 "3fcd2ea5b7b778409d71cf6a0188726038ae225e5369359fb42a6b6754b6781e"
+      url "https://release-staging.machinefabric.com/lungo-cli/release/1.82.64/lungo-1.82.64-darwin-x86_64.tar.gz"
+      sha256 "a010a6db44f716a0e50ca348134ee6663f260baf9b3b6707c21dc22ebc1acee3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/lungo-cli/release/1.78.3254/lungo-1.78.3254-linux-arm64.tar.gz"
-      sha256 "e1faf99cc0ddf59dd988217ec62178c878067431352227d920a9cebc596104a6"
+      url "https://release-staging.machinefabric.com/lungo-cli/release/1.82.64/lungo-1.82.64-linux-arm64.tar.gz"
+      sha256 "03ea06ada0115e5f48c91091216feb4b10acf712bc793a1b9b5d1416c1cc56bf"
     else
-      url "https://release.machinefabric.com/lungo-cli/release/1.78.3254/lungo-1.78.3254-linux-x86_64.tar.gz"
-      sha256 "69c68a5fd42c72ebeda28ba1ce5140a982303518b817bbbdc451f2f392f6bd07"
+      url "https://release-staging.machinefabric.com/lungo-cli/release/1.82.64/lungo-1.82.64-linux-x86_64.tar.gz"
+      sha256 "9857709034cac7f2eeb1f5c0a95a70e38717f463e393aa81b48b6923ebd139a0"
     end
   end
 
