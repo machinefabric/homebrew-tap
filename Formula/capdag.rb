@@ -2,23 +2,23 @@
 class Capdag < Formula
   desc "Machine-notation and single-cap executor CLI"
   homepage "https://capdag.com"
-  version "1.890.6"
+  version "1.900.65"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/capdag-cli/release/1.890.6/capdag-1.890.6-darwin-arm64.tar.gz"
-      sha256 "56ef9ca726eed21513b04c1a7cb5c6fe0330f51bcb4174bf27b6acc8cba0ea86"
+      url "https://release.machinefabric.com/capdag-cli/release/1.900.65/capdag-1.900.65-darwin-arm64.tar.gz"
+      sha256 "d2b0b6662e7f7629990044f0926dc6fe83fd22d211e8775e6ac8c88aa61ec8b4"
     else
-      odie "capdag 1.890.6: no darwin-x86_64 build"
+      odie "capdag 1.900.65: no darwin-x86_64 build"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      odie "capdag 1.890.6: no linux-arm64 build"
+      odie "capdag 1.900.65: no linux-arm64 build"
     else
-      url "https://release.machinefabric.com/capdag-cli/release/1.890.6/capdag-1.890.6-linux-x86_64.tar.gz"
-      sha256 "3f94a7bfa3f77db7d41d600cda51f244711ed73258f382a09287ace19d2ea4e6"
+      url "https://release.machinefabric.com/capdag-cli/release/1.900.65/capdag-1.900.65-linux-x86_64.tar.gz"
+      sha256 "02198a3e0249797bcb2f325bb30afecec25d456c830244f6c97a8e08fe3f7be3"
     end
   end
 
