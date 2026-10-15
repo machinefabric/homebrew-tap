@@ -2,25 +2,25 @@
 class Lungo < Formula
   desc "Generate Rust, C, Go, Python, Swift and TypeScript from proved Lean programs"
   homepage "https://machinefabric.com/lungo"
-  version "1.106.540"
+  version "1.108.38"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/lungo-cli/release/1.106.540/lungo-1.106.540-darwin-arm64.tar.gz"
-      sha256 "b74a72297e9404fc35470af7fc77f157e2899577d2907bcdffe90397f89c14a5"
+      url "https://release.machinefabric.com/lungo-cli/release/1.108.38/lungo-1.108.38-darwin-arm64.tar.gz"
+      sha256 "f8411a041cf0c7759de6f9fd274cccf4e6fb790d9754dc81be52e8b1d6880434"
     else
-      url "https://release.machinefabric.com/lungo-cli/release/1.106.540/lungo-1.106.540-darwin-x86_64.tar.gz"
-      sha256 "4d29e9ac495afe35ab03d271ed9f80b7444e6a72db66a19f554f13916edc0595"
+      url "https://release.machinefabric.com/lungo-cli/release/1.108.38/lungo-1.108.38-darwin-x86_64.tar.gz"
+      sha256 "ef78727565715e7769cc961858a4638ef3deb49d8a4af56673e80c5005fb0775"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/lungo-cli/release/1.106.540/lungo-1.106.540-linux-arm64.tar.gz"
-      sha256 "8c53ee9215a522bada650b12c8c8ce06c6cae529e99526d3ec860ecc0c6828bc"
+      url "https://release.machinefabric.com/lungo-cli/release/1.108.38/lungo-1.108.38-linux-arm64.tar.gz"
+      sha256 "afe8b1a1424bc89ffc8c69ceb4d9635aa8c24463382a1026c0f8dc2fac3c9b8d"
     else
-      url "https://release.machinefabric.com/lungo-cli/release/1.106.540/lungo-1.106.540-linux-x86_64.tar.gz"
-      sha256 "5681447752fdc364de42bc5b18be468b241daaf1dfff8265a68b65fa27415dca"
+      url "https://release.machinefabric.com/lungo-cli/release/1.108.38/lungo-1.108.38-linux-x86_64.tar.gz"
+      sha256 "a1c086384839620fbbe6457dba1bc56cc1004ee7e8eca399abae1a821ff2519f"
     end
   end
 
@@ -29,6 +29,9 @@ class Lungo < Formula
     # this from inside that single top-level directory: what is here is its contents.
     # `Dir["lungo/*"]` matched nothing, and the install left no command behind.
     libexec.install Dir["*"]
+    # Whose command this is: `lungo self update` leaves a package's command to the package
+    # manager that installed it, and names it from this file.
+    (libexec/"installed-by").write "Homebrew\n"
     bin.install_symlink libexec/"lungo"
   end
 
