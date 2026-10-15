@@ -2,23 +2,23 @@
 class Capdag < Formula
   desc "Machine-notation and single-cap executor CLI"
   homepage "https://capdag.com"
-  version "1.900.65"
+  version "1.929.432"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/capdag-cli/release/1.900.65/capdag-1.900.65-darwin-arm64.tar.gz"
-      sha256 "d2b0b6662e7f7629990044f0926dc6fe83fd22d211e8775e6ac8c88aa61ec8b4"
+      url "https://release.machinefabric.com/capdag-cli/release/1.929.432/capdag-1.929.432-darwin-arm64.tar.gz"
+      sha256 "88d124eeb396a03cbc9721ec4716fe2027fc1cca24f23a8bcc43369eea7958ac"
     else
-      odie "capdag 1.900.65: no darwin-x86_64 build"
+      odie "capdag 1.929.432: no darwin-x86_64 build"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      odie "capdag 1.900.65: no linux-arm64 build"
+      odie "capdag 1.929.432: no linux-arm64 build"
     else
-      url "https://release.machinefabric.com/capdag-cli/release/1.900.65/capdag-1.900.65-linux-x86_64.tar.gz"
-      sha256 "02198a3e0249797bcb2f325bb30afecec25d456c830244f6c97a8e08fe3f7be3"
+      url "https://release.machinefabric.com/capdag-cli/release/1.929.432/capdag-1.929.432-linux-x86_64.tar.gz"
+      sha256 "11d0c7ac5e0f8a8ae04192c57f2fd2905d0ad3df41ddab6da401bc7c25b15a31"
     end
   end
 
@@ -28,6 +28,9 @@ class Capdag < Formula
     # the whole of it into libexec and expose only a symlink on PATH — capdag resolves its
     # bundled-cartridges/ tree relative to the symlink's canonicalized real path.
     libexec.install Dir["*"]
+    # Whose bundle this is: `capdag self update` leaves a package's bundle to the package
+    # manager that installed it, and names it from this file.
+    (libexec/"installed-by").write "Homebrew\n"
     bin.install_symlink libexec/"capdag"
   end
 
