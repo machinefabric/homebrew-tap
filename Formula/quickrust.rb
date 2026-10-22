@@ -2,26 +2,26 @@
 class Quickrust < Formula
   desc "Cargo, faster: every Cargo command, with managed toolchains and a shared build cache"
   homepage "https://github.com/machinefabric/quickrust"
-  version "1.151.1495"
+  version "1.153.1572"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/quickrust/release/1.151.1495/qrust-1.151.1495-darwin-arm64.tar.gz"
-      sha256 "575c83ab84dbcbcaa230a2221c41c958fd538a8893bc515deb9970eb256ebc43"
+      url "https://release.machinefabric.com/quickrust/release/1.153.1572/qrust-1.153.1572-darwin-arm64.tar.gz"
+      sha256 "eb1427fc9c7867cc4d0b114648dc6d22b377648ebf5068045bffc341c41ac36a"
     else
-      url "https://release.machinefabric.com/quickrust/release/1.151.1495/qrust-1.151.1495-darwin-x86_64.tar.gz"
-      sha256 "747527f2bd87eb7680bb847c1a8682eec576a7998d5dafea5a9409806a966ac7"
+      url "https://release.machinefabric.com/quickrust/release/1.153.1572/qrust-1.153.1572-darwin-x86_64.tar.gz"
+      sha256 "5d5ff005437bb7b7b27eab80cc721d1bcba50fc6c21717351972eddc932ddfe1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/quickrust/release/1.151.1495/qrust-1.151.1495-linux-arm64.tar.gz"
-      sha256 "44551a3c5476a9b5f51719d7b00970bd2d0c23c4abaec4aaef46a5c918eb50b6"
+      url "https://release.machinefabric.com/quickrust/release/1.153.1572/qrust-1.153.1572-linux-arm64.tar.gz"
+      sha256 "9974f87dbca590323ccaa5236e50dd6a10ff0960f9b013e2d24c14a98067a82a"
     else
-      url "https://release.machinefabric.com/quickrust/release/1.151.1495/qrust-1.151.1495-linux-x86_64.tar.gz"
-      sha256 "bbb6ee02825c535436f5c3b34325b016e12112137e38c559e1945c35d5f506e9"
+      url "https://release.machinefabric.com/quickrust/release/1.153.1572/qrust-1.153.1572-linux-x86_64.tar.gz"
+      sha256 "1772ca21858b491269becbec48d2d74ecbfe176447f3c0ddd71a09e3b401ec4e"
     end
   end
 
