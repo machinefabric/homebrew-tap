@@ -2,31 +2,31 @@
 class Quickrust < Formula
   desc "Cargo, faster: every Cargo command, with managed toolchains and a shared build cache"
   homepage "https://github.com/machinefabric/quickrust"
-  version "1.162.1705"
-  license any_of: ["MIT", "Apache-2.0"]
+  version "1.164.1495"
+  license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/quickrust/release/1.162.1705/qrust-1.162.1705-darwin-arm64.tar.gz"
-      sha256 "b256b43cbb6947335f5d18364dcca7c5019c3c0f1b227b791d0e3adc87d7e09f"
+      url "https://release.machinefabric.com/quickrust/release/1.164.1495/qrust-1.164.1495-darwin-arm64.tar.gz"
+      sha256 "e1fdfc460a466ef0ffcb86ac0cf9b60cd6b964a80979124f0bd6aa286c259253"
     else
-      url "https://release.machinefabric.com/quickrust/release/1.162.1705/qrust-1.162.1705-darwin-x86_64.tar.gz"
-      sha256 "66c1a1b6dd00ff4026ebee21cf62d3ea88258bc1afe29484c544645a7432abc7"
+      url "https://release.machinefabric.com/quickrust/release/1.164.1495/qrust-1.164.1495-darwin-x86_64.tar.gz"
+      sha256 "b1a616cf87ea006c269efd161ee7ab2d21249b1014dc7eb4f44a5a9b0db055d2"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://release.machinefabric.com/quickrust/release/1.162.1705/qrust-1.162.1705-linux-arm64.tar.gz"
-      sha256 "7aac90e1712a87aed2a70f8117698e68acc9f23ff74d1a528d2bf3338383a30a"
+      url "https://release.machinefabric.com/quickrust/release/1.164.1495/qrust-1.164.1495-linux-arm64.tar.gz"
+      sha256 "e0be23a8b0c698c2c21365ec296e7d4700027ff8d24c7dc3c8c3bee36036dabe"
     else
-      url "https://release.machinefabric.com/quickrust/release/1.162.1705/qrust-1.162.1705-linux-x86_64.tar.gz"
-      sha256 "1df12a242992a754f4ad6b17f058ab261caf22d96eb391e989f3f35ca1da600a"
+      url "https://release.machinefabric.com/quickrust/release/1.164.1495/qrust-1.164.1495-linux-x86_64.tar.gz"
+      sha256 "c047ac1843c5e8579fc78c6ca726d386c839ce772f3ad888a6b5fc53addbf8dd"
     end
   end
 
   def install
-    # The archive extracts to quickrust/{qrust,qrust-rustc-wrapper,LICENSE-*,README.md}, and
+    # The archive extracts to quickrust/{qrust,qrust-rustc-wrapper,LICENSE,README.md}, and
     # Homebrew runs this from inside that single top-level directory. The two programs stay
     # together: `qrust setup` links ~/.qrust/bin to both.
     libexec.install Dir["*"]
